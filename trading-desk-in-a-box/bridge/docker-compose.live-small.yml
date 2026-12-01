@@ -1,0 +1,20 @@
+# Freqtrade, first small live run. Put this file in your ft_userdata folder as docker-compose.yml.
+# The API is published on 127.0.0.1 only: inside the container it listens on 0.0.0.0,
+# but only your own computer can reach it.
+services:
+  freqtrade:
+    image: freqtradeorg/freqtrade:stable
+    restart: unless-stopped
+    container_name: freqtrade
+    volumes:
+      - "./user_data:/freqtrade/user_data"
+    env_file:
+      - .env          # FREQTRADE__EXCHANGE__KEY / FREQTRADE__EXCHANGE__SECRET, never committed
+    ports:
+      - "127.0.0.1:8080:8080"
+    command: >
+      trade
+      --logfile /freqtrade/user_data/logs/freqtrade.log
+      --db-url sqlite:////freqtrade/user_data/tradesv3.sqlite
+      --config /freqtrade/user_data/config.json
+      --strategy SampleStrategy
