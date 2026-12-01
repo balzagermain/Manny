@@ -1,0 +1,26 @@
+[project]
+name = "desk-bridge"
+version = "0.1.0"
+description = "Read-only MCP bridge: read a Freqtrade bot, ask Jev for bounded decisions. Cannot trade."
+requires-python = ">=3.10"
+dependencies = ["mcp>=1.2"]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.scripts]
+desk-bridge = "desk_bridge.server:main"
+desk-dashboard = "desk_bridge.dashboard:main"
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["desk_bridge"]
+
+[tool.setuptools.package-data]
+desk_bridge = ["static/*.html"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
