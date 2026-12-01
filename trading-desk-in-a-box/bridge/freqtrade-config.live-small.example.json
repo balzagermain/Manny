@@ -15,7 +15,7 @@
     "stoploss_on_exchange": true
   },
   "exchange": {
-    "name": "binance",
+    "name": "kraken",
     "key": "",
     "secret": "",
     "pair_whitelist": ["BTC/USDT", "ETH/USDT", "SOL/USDT"],

@@ -6,6 +6,14 @@ the exchange. The bot trades on the exchange through an API key that can trade b
 Freqtrade trades **on its own**, following its strategy. The desk can't stop it, so the
 only limits are the money on the account and the bot's config.
 
+## Which exchange
+Recommended: **Kraken** (spot). It is MiCA-licensed in the EU, Freqtrade supports it, and it
+supports a **stop loss placed on the exchange**, so it holds even if your computer shuts down.
+- Bybit spot: Freqtrade supports it, but the stop on the exchange **only works on futures**. On spot
+  the stop lives in the bot: if the bot shuts down, the stop is gone.
+- Bybit EU (bybit.eu): not supported out of the box by ccxt/Freqtrade. Avoid it for the first run.
+- Bybit "global" from the EU: EU residents have been moved to Bybit EU. Don't use it.
+
 ## 1. Exchange account that holds only the small amount
 - If your main exchange account holds other funds: use a sub-account, or a separate exchange used only by the bot.
 - Planned amount: 30–50 USDT. Nothing else on that account.
@@ -17,11 +25,12 @@ only limits are the money on the account and the bot's config.
 4. Wait until it shows up in the exchange's **Spot** wallet.
 
 ## 3. API key (trading only)
-Exchange → API Management → create a key:
-- Enable Spot trading: **ON**
-- Enable Withdrawals: **OFF**
-- Futures / Margin: **OFF**
-- IP restriction: your public IP, if possible
+Kraken Pro (pro.kraken.com) → Settings → API → Create API key. Permissions:
+- Query Funds: **ON**
+- Query Open Orders & Trades / Query Closed Orders & Trades: **ON**
+- Create & Modify Orders / Cancel & Close Orders: **ON**
+- Withdraw Funds: **OFF** · Deposit / Earn / everything else: **OFF**
+- IP whitelist: your public IP, if possible
 Copy the key and secret straight into the `.env` file (step 5). Never into a chat.
 
 ## 4. Install Freqtrade (Docker)
